@@ -129,6 +129,42 @@ PROBLEMS: dict[str, MentorNotes] = {
             ],
             optimal="O(n log n) for the sort, O(n) output.",
         ),
+        MentorNotes(
+            id="container-with-most-water",
+            title="Container With Most Water",
+            signature="function maxArea(height)",
+            statement="Find two vertical lines in height that together with the x-axis hold the maximum amount of water.",
+            insight="Start two pointers at the widest ends. Area is limited by the shorter line, so moving the taller pointer inward can never increase the area—always move the shorter pointer inward.",
+            pitfalls=[
+                "Checking all pairs takes O(n squared) time",
+                "Moving the taller pointer instead of the shorter pointer misses the optimal container",
+                "Using max(height[left], height[right]) instead of min for the water height",
+            ],
+            hint_ladder=[
+                "If you start with the leftmost and rightmost lines, which of the two heights limits how much water the container can hold?",
+                "If you narrow the width by one step, which pointer is worth moving to have any chance of a larger area?",
+                "Keep left at 0 and right at the end; compute width times min height, update best, then move whichever pointer has the smaller height inward.",
+            ],
+            optimal="O(n) time, O(1) space with two pointers.",
+        ),
+        MentorNotes(
+            id="coin-change",
+            title="Coin Change",
+            signature="function coinChange(coins, amount)",
+            statement="Return the minimum number of coins from coins needed to sum to amount, or -1 if impossible.",
+            insight="Greedy fails on coin sets like [1, 3, 4] for amount 6. Use bottom-up DP where dp[a] is the fewest coins to make amount a, transitioning from dp[a - coin] + 1.",
+            pitfalls=[
+                "Picking the largest coin first (greedy) fails on cases like coins=[1,3,4], amount=6",
+                "Forgetting to handle amount = 0 (answer is 0) or unreachable amounts (return -1)",
+                "Initializing dp entries to 0 instead of a sentinel like amount + 1 or Infinity",
+            ],
+            hint_ladder=[
+                "Does always picking the biggest coin first work for coins [1, 3, 4] and amount 6?",
+                "If you already knew the minimum coins needed for every smaller amount, how would you compute the answer for amount a?",
+                "Create a dp array of size amount + 1 initialized to amount + 1 with dp[0] = 0, then for each sub-amount try every coin and take the minimum of dp[a] and dp[a - coin] + 1.",
+            ],
+            optimal="O(amount * len(coins)) time, O(amount) space.",
+        ),
     ]
 }
 

@@ -211,6 +211,53 @@ export const PROBLEMS: Problem[] = [
       { args: [[[5, 6]]], expected: [[5, 6]] },
     ],
   },
+  {
+    id: 'container-with-most-water',
+    title: 'Container With Most Water',
+    difficulty: 'Medium',
+    topic: 'Two pointers',
+    functionName: 'maxArea',
+    description:
+      'Given an integer array `height` of length `n`, there are `n` vertical lines drawn such that the two endpoints of the `i`-th line are `(i, 0)` and `(i, height[i])`.\n\nFind two lines that together with the x-axis form a container that holds the most water, and return the maximum area.',
+    examples: [
+      { input: 'height = [1,8,6,2,5,4,8,3,7]', output: '49' },
+      { input: 'height = [1,1]', output: '1' },
+    ],
+    constraints: ['2 ≤ height.length ≤ 10⁵', '0 ≤ height[i] ≤ 10⁴'],
+    starterCode: 'function maxArea(height) {\n  \n}\n',
+    compare: 'exact',
+    tests: [
+      { args: [[1, 8, 6, 2, 5, 4, 8, 3, 7]], expected: 49 },
+      { args: [[1, 1]], expected: 1 },
+      { args: [[4, 3, 2, 1, 4]], expected: 16 },
+      { args: [[1, 2, 1]], expected: 2 },
+      { args: [[0, 2]], expected: 0 },
+    ],
+  },
+  {
+    id: 'coin-change',
+    title: 'Coin Change',
+    difficulty: 'Medium',
+    topic: 'Dynamic programming',
+    functionName: 'coinChange',
+    description:
+      'You are given an integer array `coins` representing coin denominations and an integer `amount` representing a total amount of money.\n\nReturn the fewest number of coins needed to make up that amount, or `-1` if that amount cannot be made up by any combination of the coins.',
+    examples: [
+      { input: 'coins = [1,2,5], amount = 11', output: '3', explanation: '5 + 5 + 1 = 11' },
+      { input: 'coins = [2], amount = 3', output: '-1' },
+      { input: 'coins = [1], amount = 0', output: '0' },
+    ],
+    constraints: ['1 ≤ coins.length ≤ 12', '0 ≤ amount ≤ 10⁴'],
+    starterCode: 'function coinChange(coins, amount) {\n  \n}\n',
+    compare: 'exact',
+    tests: [
+      { args: [[1, 2, 5], 11], expected: 3 },
+      { args: [[2], 3], expected: -1 },
+      { args: [[1], 0], expected: 0 },
+      { args: [[1, 3, 4], 6], expected: 2 },
+      { args: [[2, 5, 10, 1], 27], expected: 4 },
+    ],
+  },
 ];
 
 export function getProblem(id: string): Problem {

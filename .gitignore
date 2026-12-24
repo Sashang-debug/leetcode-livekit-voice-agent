@@ -1,6 +1,3 @@
-# Presentation for the video: kept out of git
-presentation/
-
 # Local secrets and tooling
 .env*
 !.env.example
@@ -8,6 +5,3 @@ presentation/
 
 # Local editor and preview config
 .claude/
-
-# Private video plan and sponsor notes
-PLAN.md

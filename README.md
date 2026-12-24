@@ -4,8 +4,6 @@ Ducky sits next to you while you solve coding problems. You talk to it, it reads
 
 Built with [LiveKit Agents](https://docs.livekit.io/agents/), [LiveKit Cloud](https://cloud.livekit.io/) and [LiveKit Inference](https://docs.livekit.io/agents/models/inference/).
 
-> This project was made for a YouTube video sponsored by LiveKit.
-
 ## What Ducky can do
 
 - **Talk with you** in real time. You can interrupt it at any point.
@@ -22,7 +20,7 @@ When you're stuck, Ducky climbs a hint ladder one step at a time:
 3. Describe the pseudocode
 4. Dictate a single line
 
-There are six JavaScript problems: Two Sum, Valid Parentheses, Best Time to Buy and Sell Stock, Climbing Stairs, Longest Substring Without Repeating Characters, and Merge Intervals.
+There are eight JavaScript problems: Two Sum, Valid Parentheses, Best Time to Buy and Sell Stock, Climbing Stairs, Longest Substring Without Repeating Characters, Merge Intervals, Container With Most Water, and Coin Change.
 
 ## How it works
 
@@ -58,7 +56,7 @@ flowchart LR
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/hiteshchoudhary/leetcode-livekit-voice-agent.git
+git clone https://github.com/Sashang-debug/leetcode-livekit-voice-agent.git
 cd leetcode-livekit-voice-agent
 ```
 
@@ -115,6 +113,13 @@ These are optional. Set them in `agent/.env.local`.
 | `MAX_NUDGES_PER_PROBLEM` | `3` | Most unprompted check-ins per problem |
 
 ## Test Ducky's behaviour
+
+Run the offline catalog parity and mentor-notes unit tests (verifies that `agent/src/problems.py` stays in sync with `web/lib/problems.ts` without requiring LiveKit Cloud credentials):
+
+```bash
+cd agent
+python3 -m unittest discover -s tests -p "test_problems_*.py" -v
+```
 
 [`agent/scenarios.yaml`](agent/scenarios.yaml) describes five simulated students, including one who begs for the full solution. To run them, install the [LiveKit CLI](https://docs.livekit.io/intro/basics/cli/), then:
 
