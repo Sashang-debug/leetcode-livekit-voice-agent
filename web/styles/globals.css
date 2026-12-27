@@ -303,58 +303,32 @@
 .test-run-stage {
   display: grid;
   align-content: center;
+  justify-items: center;
   gap: 12px;
   min-height: 100%;
-  padding: 20px 24px;
+  padding: 12px 20px;
   background: #edf4e9;
 }
 .dark .test-run-stage {
   background: #1b3026;
 }
-.test-run-track {
-  position: relative;
-  container-type: inline-size;
-  height: 76px;
-  overflow: hidden;
-  border-bottom: 2px dashed color-mix(in srgb, var(--primary) 35%, transparent);
-}
-.test-run-duck {
-  position: absolute;
-  bottom: 4px;
-  left: 0;
+.test-run-media {
   display: block;
-  font-size: 54px;
-  line-height: 1;
-  animation: duck-test-run 1.25s ease-in-out both;
+  width: clamp(100px, calc(28svh - 66px), 210px);
+  max-width: 60vw;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #e5e5e5;
+  box-shadow: 0 10px 28px #17332b14;
 }
 .test-run-label {
   color: var(--foreground);
   font-size: 13px;
   font-weight: 600;
   text-align: center;
-}
-@keyframes duck-test-run {
-  0% {
-    transform: translateX(-100%) rotate(-10deg);
-  }
-  25% {
-    transform: translateX(calc(25cqw - 25%)) rotate(8deg);
-  }
-  50% {
-    transform: translateX(calc(50cqw - 50%)) rotate(-8deg);
-  }
-  75% {
-    transform: translateX(calc(75cqw - 75%)) rotate(8deg);
-  }
-  100% {
-    transform: translateX(calc(100cqw - 100%)) rotate(0deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .test-run-duck {
-    animation: none;
-    transform: translateX(calc(50cqw - 50%));
-  }
 }
 .mentor-sidebar {
   background: #f5f7f2;

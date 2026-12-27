@@ -89,9 +89,12 @@ export function DuckyApp() {
     const task = (async () => {
       setRunningProblemId(p.id);
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      await new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 1350));
+      const startedAt = Date.now();
+      await new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 700));
       const run = await runTests(p, c);
-      await new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 300));
+      await new Promise((resolve) =>
+        setTimeout(resolve, reducedMotion ? 0 : Math.max(0, 4200 - (Date.now() - startedAt)))
+      );
       setRuns((prev) => ({ ...prev, [p.id]: run }));
       sendDuckyEvent(session.room, { type: 'tests_run', problemId: p.id, run: compactRun(run) });
       return run;

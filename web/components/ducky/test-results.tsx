@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { CheckIcon, XIcon } from '@phosphor-icons/react/dist/ssr';
 import { Badge } from '@/components/intent-ui/badge';
 import { Card, CardContent } from '@/components/intent-ui/card';
@@ -8,11 +9,33 @@ import { cn } from '@/lib/shadcn/utils';
 
 export function TestResults({ run, running }: { run: RunSummary | null; running: boolean }) {
   if (running) {
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return (
       <div className="test-run-stage" role="status" aria-live="polite">
-        <div className="test-run-track" aria-hidden="true">
-          <span className="test-run-duck">🦆</span>
-        </div>
+        {reducedMotion ? (
+          <Image
+            className="test-run-media"
+            src="/ducky-test-poster.jpg"
+            width={720}
+            height={720}
+            alt=""
+            aria-hidden="true"
+          />
+        ) : (
+          <video
+            className="test-run-media"
+            src="/ducky-test-run.mp4"
+            poster="/ducky-test-poster.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
+        )}
         <p className="test-run-label">Ducky is checking your code…</p>
       </div>
     );
