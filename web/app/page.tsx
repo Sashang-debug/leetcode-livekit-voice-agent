@@ -6,7 +6,7 @@ import {
   MicrophoneIcon,
   PlayIcon,
 } from '@phosphor-icons/react/dist/ssr';
-import { ConstructionPreview } from '@/components/app/construction-preview';
+import { ScrollFilm } from '@/components/app/scroll-film';
 import {
   Disclosure,
   DisclosureGroup,
@@ -14,6 +14,7 @@ import {
   DisclosureTrigger,
 } from '@/components/intent-ui/disclosure-group';
 import '@/styles/landing-construction.css';
+import '@/styles/landing-film.css';
 
 export default function Home() {
   return (
@@ -65,8 +66,15 @@ export default function Home() {
             </span>
           </div>
         </div>
-        <ConstructionPreview />
       </section>
+
+      <ScrollFilm
+        src="/workspace-scroll.mp4"
+        poster="/workspace-scroll.jpg"
+        number="01"
+        title="A little structure. A lot of possibility."
+        description="Your problem, your editor, your next breakthrough. Watch your practice space come together."
+      />
 
       <div className="build-ticker" aria-hidden="true">
         <span>THE NEXT USEFUL HINT</span>
@@ -122,19 +130,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="build-statement">
-        <span>THE PRACTICE PHILOSOPHY</span>
-        <div>
-          <h2>The best hint gets you moving again.</h2>
-          <p>Get a question, a concept, or one line when you need it. You still do the solving.</p>
-          <Link href="/practice">
-            Try a problem <ArrowUpRightIcon size={18} weight="bold" />
-          </Link>
-        </div>
-        <span className="build-statement-mark" aria-hidden="true">
-          “
-        </span>
-      </section>
+      <ScrollFilm
+        src="/duck-scroll.mp4"
+        poster="/duck-scroll.jpg"
+        number="02"
+        title="Meet your thinking partner."
+        description="Say the messy idea out loud. Ducky follows your code and helps you find the next useful step."
+        variant="companion"
+      />
 
       <section className="build-questions" id="questions">
         <div className="build-section-heading">

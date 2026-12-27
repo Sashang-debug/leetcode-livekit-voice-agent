@@ -14,28 +14,30 @@ export function TestResults({ run, running }: { run: RunSummary | null; running:
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return (
       <div className="test-run-stage" role="status" aria-live="polite">
-        {reducedMotion ? (
-          <Image
-            className="test-run-media"
-            src="/ducky-test-poster.webp"
-            width={480}
-            height={480}
-            alt=""
-            aria-hidden="true"
-            unoptimized
-          />
-        ) : (
-          <Image
-            className="test-run-media"
-            src="/ducky-test-run.webp"
-            width={480}
-            height={480}
-            alt=""
-            aria-hidden="true"
-            unoptimized
-          />
-        )}
-        <p className="test-run-label">Ducky is checking your code…</p>
+        <div className="test-run-orbit">
+          {reducedMotion ? (
+            <Image
+              className="test-run-media"
+              src="/ducky-test-poster.webp"
+              width={480}
+              height={480}
+              alt=""
+              aria-hidden="true"
+              unoptimized
+            />
+          ) : (
+            <Image
+              className="test-run-media"
+              src="/ducky-test-run.webp"
+              width={480}
+              height={480}
+              alt=""
+              aria-hidden="true"
+              unoptimized
+            />
+          )}
+        </div>
+        <span className="sr-only">Running tests</span>
       </div>
     );
   }
@@ -70,7 +72,7 @@ export function TestResults({ run, running }: { run: RunSummary | null; running:
         </Badge>
         {allPassed ? 'Accepted 🎉' : 'Not yet'} · {run.passed}/{run.total} tests passed
       </p>
-      <div className="grid gap-1.5 font-mono text-xs">
+      <div className="grid gap-1.5 font-mono text-sm">
         {run.results.map((r) => (
           <Card
             key={r.index}

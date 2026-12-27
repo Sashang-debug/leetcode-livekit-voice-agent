@@ -5,7 +5,6 @@ import { useTheme } from 'next-themes';
 import Link from 'next/link';
 import { useAgent, useSessionContext } from '@livekit/components-react';
 import { PlayIcon } from '@phosphor-icons/react/dist/ssr';
-import { ThemeToggle } from '@/components/app/theme-toggle';
 import {
   CodeEditor,
   type Highlight,
@@ -226,7 +225,6 @@ export function DuckyApp() {
             {mentorOpen ? 'Close Ducky' : 'Open Ducky'}
           </IntentButton>
         </div>
-        <ThemeToggle className="w-auto shrink-0" />
       </header>
 
       <div className="practice-grid grid min-h-0" data-problems-open={problemsOpen}>
@@ -298,7 +296,7 @@ export function DuckyApp() {
             />
           </div>
 
-          <div className="border-border min-h-0 overflow-y-auto border-t">
+          <div className="test-results-panel border-border min-h-0 overflow-y-auto border-t">
             <TestResults run={lastRun} running={runningProblemId === problemId} />
           </div>
         </section>
