@@ -17,23 +17,22 @@ export function TestResults({ run, running }: { run: RunSummary | null; running:
         {reducedMotion ? (
           <Image
             className="test-run-media"
-            src="/ducky-test-poster.jpg"
-            width={720}
-            height={720}
+            src="/ducky-test-poster.webp"
+            width={480}
+            height={480}
             alt=""
             aria-hidden="true"
+            unoptimized
           />
         ) : (
-          <video
+          <Image
             className="test-run-media"
-            src="/ducky-test-run.mp4"
-            poster="/ducky-test-poster.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
+            src="/ducky-test-run.webp"
+            width={480}
+            height={480}
+            alt=""
             aria-hidden="true"
+            unoptimized
           />
         )}
         <p className="test-run-label">Ducky is checking your code…</p>

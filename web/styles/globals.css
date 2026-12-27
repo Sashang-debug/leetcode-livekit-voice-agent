@@ -304,31 +304,39 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: 12px;
+  gap: 4px;
   min-height: 100%;
-  padding: 12px 20px;
-  background: #edf4e9;
-}
-.dark .test-run-stage {
-  background: #1b3026;
+  padding: 4px 20px;
 }
 .test-run-media {
   display: block;
-  width: clamp(100px, calc(28svh - 66px), 210px);
+  width: clamp(120px, calc(28svh - 40px), 240px);
   max-width: 60vw;
   height: auto;
   aspect-ratio: 1;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #e5e5e5;
-  box-shadow: 0 10px 28px #17332b14;
+  object-fit: contain;
+  animation: duck-arrive 240ms ease-out both;
 }
 .test-run-label {
   color: var(--foreground);
   font-size: 13px;
   font-weight: 600;
   text-align: center;
+}
+@keyframes duck-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .test-run-media {
+    animation: none;
+  }
 }
 .mentor-sidebar {
   background: #f5f7f2;
