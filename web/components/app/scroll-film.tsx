@@ -31,6 +31,8 @@ export function ScrollFilm({
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let target = 0;
+    let displayed = 0;
+    let desired = 0;
     const seek = () => {
       if (
         !preference.matches &&
@@ -40,19 +42,28 @@ export function ScrollFilm({
       )
         film.currentTime = target;
     };
-    const update = () => {
+    const render = () => {
       frame = 0;
+      displayed += (desired - displayed) * 0.16;
+      if (Math.abs(desired - displayed) < 0.0005) displayed = desired;
+      if (progress.current) progress.current.style.transform = `scaleX(${displayed})`;
+      target = displayed * Math.max(0, (film.duration || 0) - 0.05);
+      if (!document.hidden) seek();
+      if (displayed !== desired && !preference.matches) frame = requestAnimationFrame(render);
+    };
+    const schedule = () => {
       const rect = root.getBoundingClientRect();
-      const amount = Math.max(
+      desired = Math.max(
         0,
         Math.min(1, -rect.top / Math.max(1, root.offsetHeight - window.innerHeight))
       );
-      if (progress.current) progress.current.style.transform = `scaleX(${amount})`;
-      target = amount * Math.max(0, (film.duration || 0) - 0.05);
-      seek();
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      const entrance = Math.max(
+        0,
+        Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.65))
+      );
+      const exit = Math.max(0, Math.min(1, rect.bottom / (window.innerHeight * 0.65)));
+      root.style.setProperty('--film-presence', String(Math.min(entrance, exit)));
+      if (!frame) frame = requestAnimationFrame(render);
     };
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
