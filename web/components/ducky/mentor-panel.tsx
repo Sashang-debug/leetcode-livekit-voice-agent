@@ -9,7 +9,7 @@ import {
 import { AgentAudioVisualizerBar } from '@/components/agents-ui/agent-audio-visualizer-bar';
 import { AgentChatTranscript } from '@/components/agents-ui/agent-chat-transcript';
 import { AgentControlBar } from '@/components/agents-ui/agent-control-bar';
-import { Button } from '@/components/ui/button';
+import { Button as IntentButton } from '@/components/intent-ui/button';
 
 const STATE_LABEL: Record<string, string> = {
   connecting: 'Joining…',
@@ -29,24 +29,19 @@ export function MentorPanel() {
 
   if (!session.isConnected) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
-        <div className="text-6xl" aria-hidden>
+      <div className="mentor-empty flex h-full flex-col items-center justify-center gap-5 p-6 text-center">
+        <div className="mentor-illustration" aria-hidden>
           🦆
         </div>
         <div className="space-y-1.5">
-          <h2 className="text-lg font-semibold">Meet Ducky</h2>
+          <h2 className="text-xl font-semibold">A second brain for the tricky bits.</h2>
           <p className="text-muted-foreground max-w-64 text-sm leading-6">
-            Your senior dev on a voice call. Ducky explains the problem, watches your code and
-            nudges you along without spoiling the answer.
+            Talk through your approach. Ducky reads this editor and offers the next useful hint.
           </p>
         </div>
-        <Button
-          size="lg"
-          onClick={() => session.start()}
-          className="w-56 rounded-full font-mono text-xs font-bold tracking-wider uppercase"
-        >
-          Talk to Ducky
-        </Button>
+        <IntentButton size="lg" onPress={() => session.start()} className="mentor-start w-56">
+          Start a session
+        </IntentButton>
         <p className="text-muted-foreground text-xs">
           Say “just tell me the line” when you’re stuck.
         </p>

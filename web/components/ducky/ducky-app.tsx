@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
+import Link from 'next/link';
 import { useAgent, useSessionContext } from '@livekit/components-react';
 import { PlayIcon } from '@phosphor-icons/react/dist/ssr';
 import { ThemeToggle } from '@/components/app/theme-toggle';
@@ -14,7 +15,8 @@ import {
 import { MentorPanel } from '@/components/ducky/mentor-panel';
 import { ProblemPanel } from '@/components/ducky/problem-panel';
 import { TestResults } from '@/components/ducky/test-results';
-import { Button } from '@/components/ui/button';
+import { Button as IntentButton } from '@/components/intent-ui/button';
+import { NativeSelectContent } from '@/components/intent-ui/native-select';
 import { compactRun, sendDuckyEvent, useDuckyBridge } from '@/hooks/useDuckyBridge';
 import { PROBLEMS, getProblem } from '@/lib/problems';
 import { type RunSummary, runTests } from '@/lib/runner';
@@ -49,6 +51,8 @@ export function DuckyApp() {
   const [cursorLine, setCursorLine] = useState(2);
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
+  const [problemsOpen, setProblemsOpen] = useState(true);
+  const [mentorOpen, setMentorOpen] = useState(true);
 
   useEffect(() => setCodes(loadSaved()), []);
 
@@ -159,23 +163,60 @@ export function DuckyApp() {
   }, [handleRun]);
 
   return (
-    <div className="bg-background text-foreground grid h-svh grid-rows-[auto_1fr]">
-      <header className="border-border flex items-center gap-3 border-b px-4 py-2.5">
-        <span className="text-xl" aria-hidden>
-          🦆
+    <div className="practice-shell bg-background text-foreground grid h-svh grid-rows-[auto_1fr]">
+      <header className="practice-header border-border flex items-center gap-3 border-b px-4 py-2.5">
+        <Link href="/" className="practice-logo" aria-label="Ducky home">
+          <span aria-hidden>🦆</span>
+          <strong>
+            ducky<span>.</span>
+          </strong>
+        </Link>
+        <span className="header-divider" aria-hidden />
+        <span className="header-label hidden text-sm whitespace-nowrap sm:inline">
+          Practice room
         </span>
-        <span className="font-semibold tracking-tight">Ducky</span>
-        <span className="text-muted-foreground hidden text-sm whitespace-nowrap xl:inline">
-          · practice with a voice mentor
+        <span className="header-session ml-auto hidden text-xs md:inline">
+          <span /> Focus on the next step
         </span>
-        <span className="text-muted-foreground ml-auto hidden font-mono text-[11px] tracking-wider uppercase md:inline">
-          Built with LiveKit Agents
-        </span>
+        <div
+          className="panel-toggles ml-auto flex items-center gap-1 md:ml-0"
+          aria-label="Workspace panels"
+        >
+          <IntentButton
+            type="button"
+            intent="outline"
+            size="sm"
+            className="panel-toggle hidden lg:inline-flex"
+            onPress={() => setProblemsOpen((open) => !open)}
+            aria-expanded={problemsOpen}
+            aria-controls="problems-panel"
+          >
+            {problemsOpen ? 'Hide problems' : 'Show problems'}
+          </IntentButton>
+          <IntentButton
+            type="button"
+            intent="outline"
+            size="sm"
+            className="panel-toggle"
+            onPress={() => setMentorOpen((open) => !open)}
+            aria-expanded={mentorOpen}
+            aria-controls="mentor-panel"
+          >
+            {mentorOpen ? 'Hide Ducky' : 'Show Ducky'}
+          </IntentButton>
+        </div>
         <ThemeToggle className="w-auto shrink-0" />
       </header>
 
-      <div className="grid min-h-0 grid-cols-1 lg:grid-cols-[minmax(260px,22rem)_1fr_minmax(280px,22rem)]">
-        <aside className="border-border hidden min-h-0 border-r lg:block">
+      <div
+        className="practice-grid grid min-h-0"
+        data-problems-open={problemsOpen}
+        data-mentor-open={mentorOpen}
+      >
+        <aside
+          id="problems-panel"
+          className="problem-sidebar border-border hidden min-h-0 border-r lg:block"
+        >
           <ProblemPanel
             problems={PROBLEMS}
             current={problem}
@@ -184,37 +225,43 @@ export function DuckyApp() {
           />
         </aside>
 
-        <section className="grid min-h-0 grid-rows-[auto_1fr_minmax(140px,30%)]">
+        <section className="editor-column grid min-h-0 grid-rows-[auto_1fr_minmax(140px,28%)]">
           <div className="border-border flex items-center gap-2 border-b px-3 py-2">
-            <select
+            <NativeSelectContent
+              aria-label="Choose a problem"
               value={problemId}
               onChange={(e) => openProblem(e.target.value)}
-              className="bg-background border-border rounded-md border px-2 py-1 text-sm lg:hidden"
+              className="problem-picker bg-background border-border rounded-md border px-2 py-1 text-sm"
             >
               {PROBLEMS.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.title}
                 </option>
               ))}
-            </select>
-            <span className="text-muted-foreground hidden font-mono text-xs lg:inline">
-              solution.js
+            </NativeSelectContent>
+            <span className="editor-file text-muted-foreground hidden font-mono text-xs lg:inline">
+              solution.js <span>JavaScript</span>
             </span>
-            <Button
-              variant="ghost"
+            <IntentButton
+              intent="plain"
               size="sm"
               className="ml-auto"
-              onClick={() => {
+              onPress={() => {
                 setCode(problem.starterCode);
                 setSuggestion(null);
                 setHighlight(null);
               }}
             >
               Reset
-            </Button>
-            <Button size="sm" onClick={() => void handleRun()} disabled={running}>
+            </IntentButton>
+            <IntentButton
+              size="sm"
+              className="whitespace-nowrap"
+              onPress={() => void handleRun()}
+              isDisabled={running}
+            >
               <PlayIcon weight="fill" /> Run tests
-            </Button>
+            </IntentButton>
           </div>
 
           <div className="min-h-0">
@@ -239,7 +286,10 @@ export function DuckyApp() {
           </div>
         </section>
 
-        <aside className="border-border min-h-0 border-t lg:border-t-0 lg:border-l">
+        <aside
+          id="mentor-panel"
+          className="mentor-sidebar border-border min-h-0 border-t lg:border-t-0 lg:border-l"
+        >
           <MentorPanel />
         </aside>
       </div>

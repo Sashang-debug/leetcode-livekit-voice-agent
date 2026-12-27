@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "add-mouse-driven-orbit": {
+      "commit": "e822e1e038c94172ed35ecf986c81249795bb7a8",
+      "computedHash": "c703ec4f975ea449887a39c2009d3b490b65171a6b23f77b30be981e4fc19c26",
+      "skillPath": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+      "source": "MengTo/Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -5,6 +5,7 @@ import {
   RoomConfiguration,
   type VideoGrant,
 } from 'livekit-server-sdk';
+import { randomUUID } from 'node:crypto';
 
 type ConnectionDetails = {
   serverUrl: string;
@@ -13,20 +14,39 @@ type ConnectionDetails = {
   participantToken: string;
 };
 
-// NOTE: you are expected to define the following environment variables in `.env.local`:
 const API_KEY = process.env.LIVEKIT_API_KEY;
 const API_SECRET = process.env.LIVEKIT_API_SECRET;
 const LIVEKIT_URL = process.env.LIVEKIT_URL;
+const AGENT_NAME = process.env.AGENT_NAME || 'ducky';
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_TOKENS_PER_WINDOW = 12;
+const tokenRequests = new Map<string, { count: number; resetAt: number }>();
 
 // don't cache the results
 export const revalidate = 0;
 
 export async function POST(req: Request) {
-  // make an exception for the vercel preview environment
-  if (process.env.NODE_ENV !== 'development' && process.env.IS_VERCEL_PREVIEW !== 'true') {
-    throw new Error(
-      'THIS API ROUTE IS INSECURE. DO NOT USE THIS ROUTE IN PRODUCTION WITHOUT AN AUTHENTICATION LAYER.'
-    );
+  if (process.env.NODE_ENV === 'production') {
+    const origin = req.headers.get('origin');
+    const fetchSite = req.headers.get('sec-fetch-site');
+    if (origin !== new URL(req.url).origin || (fetchSite && fetchSite !== 'same-origin')) {
+      return new NextResponse('Forbidden', { status: 403 });
+    }
+
+    // A small per-instance limit for the anonymous demo. A shared store is needed
+    // if this grows beyond a personal practice deployment.
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+    if (ip) {
+      const now = Date.now();
+      const entry = tokenRequests.get(ip);
+      if (entry && entry.resetAt > now && entry.count >= MAX_TOKENS_PER_WINDOW) {
+        return new NextResponse('Too many sessions', { status: 429 });
+      }
+      tokenRequests.set(ip, {
+        count: entry && entry.resetAt > now ? entry.count + 1 : 1,
+        resetAt: entry && entry.resetAt > now ? entry.resetAt : now + WINDOW_MS,
+      });
+    }
   }
 
   try {
@@ -40,16 +60,13 @@ export async function POST(req: Request) {
       throw new Error('LIVEKIT_API_SECRET is not defined');
     }
 
-    // Parse room config from request body.
-    const body = await req.json();
-    const roomConfig = body?.room_config
-      ? RoomConfiguration.fromJson(body.room_config, { ignoreUnknownFields: true })
-      : new RoomConfiguration();
+    // The server chooses the agent; callers cannot dispatch arbitrary agents.
+    const roomConfig = RoomConfiguration.fromJson({ agents: [{ agentName: AGENT_NAME }] });
 
     // Generate participant token
     const participantName = 'user';
-    const participantIdentity = `voice_assistant_user_${Math.floor(Math.random() * 10_000)}`;
-    const roomName = `voice_assistant_room_${Math.floor(Math.random() * 10_000)}`;
+    const participantIdentity = `ducky_user_${randomUUID()}`;
+    const roomName = `ducky_room_${randomUUID()}`;
 
     const participantToken = await createParticipantToken(
       { identity: participantIdentity, name: participantName },

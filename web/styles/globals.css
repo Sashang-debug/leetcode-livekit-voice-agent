@@ -160,3 +160,325 @@
   color: #d97706 !important;
   font-style: italic;
 }
+
+/* Ducky: a quiet study desk, with the code as the main event. */
+:root {
+  --primary: #146d60;
+  --primary-hover: #0e554b;
+  --primary-foreground: #fff;
+  --background: #faf9f5;
+  --foreground: #172b28;
+  --muted: #f0f0e9;
+  --muted-foreground: #68736e;
+  --border: #dfe4da;
+  --ring: #146d60;
+}
+.dark {
+  --primary: #8cdbc5;
+  --primary-hover: #a8ead8;
+  --primary-foreground: #12332b;
+  --background: #14201e;
+  --foreground: #f1f4ee;
+  --muted: #21312e;
+  --muted-foreground: #a5b7ae;
+  --border: #30453e;
+  --ring: #8cdbc5;
+}
+.practice-shell {
+  --background: #f7f8f4;
+  --foreground: #17332b;
+  --border: #dce4d9;
+  --muted: #eaf0e9;
+  --muted-foreground: #64776c;
+  --primary: #196b58;
+  --primary-foreground: #fff;
+}
+.dark .practice-shell {
+  --background: #14221d;
+  --foreground: #eef4eb;
+  --border: #30463b;
+  --muted: #21372c;
+  --muted-foreground: #a9baac;
+  --primary: #9bd9b1;
+  --primary-foreground: #14221d;
+}
+.practice-header {
+  background: #fff;
+  min-height: 65px;
+  padding-inline: 21px;
+}
+.dark .practice-header {
+  background: #192b22;
+}
+.practice-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  letter-spacing: -0.06em;
+}
+.practice-logo strong span {
+  color: #c89c44;
+}
+.header-divider {
+  height: 23px;
+  width: 1px;
+  background: var(--border);
+  margin: 0 6px;
+}
+.header-label {
+  font-weight: 600;
+}
+.header-session {
+  color: #7b8b7e;
+}
+.header-session span {
+  margin-right: 8px;
+}
+.problem-sidebar {
+  background: #f2f5ee;
+}
+.dark .problem-sidebar {
+  background: #192b22;
+}
+.problem-nav {
+  background: #eaf0e6;
+}
+.dark .problem-nav {
+  background: #1d3126;
+}
+.problem-nav-heading {
+  padding: 9px 9px 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 750;
+}
+.problem-nav-heading span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.problem-nav-item {
+  min-height: 40px;
+}
+.problem-description {
+  background: var(--background);
+}
+.problem-description h1 {
+  letter-spacing: -0.04em;
+  font-size: 24px;
+}
+.editor-column {
+  background: #fff;
+}
+.dark .editor-column {
+  background: #18251f;
+}
+.editor-column > div:first-child {
+  background: #f5f7f3;
+  min-height: 55px;
+  padding-inline: 17px;
+}
+.dark .editor-column > div:first-child {
+  background: #203229;
+}
+.editor-file {
+  font-weight: 700;
+  color: var(--foreground);
+}
+.editor-file span {
+  font:
+    11px var(--font-public-sans),
+    sans-serif;
+  color: var(--muted-foreground);
+  margin-left: 9px;
+  font-weight: 400;
+}
+.mentor-sidebar {
+  background: #f5f7f2;
+}
+.dark .mentor-sidebar {
+  background: #1b2a23;
+}
+.mentor-empty {
+  background: radial-gradient(circle at 50% 36%, #e5efdf 0, transparent 58%);
+}
+.dark .mentor-empty {
+  background: radial-gradient(circle at 50% 36%, #294535 0, transparent 58%);
+}
+.mentor-illustration {
+  width: 130px;
+  height: 130px;
+  border: 1px solid #cbdcc7;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 68px;
+  background: #f7faf3;
+  box-shadow: 0 12px 30px #244f3018;
+}
+.dark .mentor-illustration {
+  background: #263d2c;
+  border-color: #435d42;
+}
+.mentor-start {
+  border-radius: 7px;
+  font-weight: 700;
+}
+@media (max-width: 1000px) {
+  .landing-hero {
+    grid-template-columns: 1fr;
+    padding-top: 50px;
+  }
+  .hero-demo {
+    transform: none;
+    max-width: 720px;
+  }
+  .landing-faq {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .landing-callout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+@media (max-width: 640px) {
+  .landing-nav {
+    height: 72px;
+  }
+  .landing-nav nav > a:not(.nav-cta) {
+    display: none;
+  }
+  .nav-cta {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .landing-hero {
+    padding-bottom: 72px;
+  }
+  .hero-copy h1 {
+    font-size: 51px;
+  }
+  .hero-copy > p {
+    font-size: 17px;
+  }
+  .hero-demo {
+    min-height: 340px;
+    box-shadow: 10px 12px 0 #e6ebdf;
+  }
+  .demo-body {
+    min-height: 290px;
+  }
+  .demo-mentor {
+    padding: 22px 10px;
+  }
+  .demo-mentor .mentor-caption {
+    display: none;
+  }
+  .demo-code {
+    font-size: 10px;
+    padding: 20px 7px;
+  }
+  .demo-file {
+    padding: 12px;
+  }
+  .mentor-bubble {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .landing-steps,
+  .landing-faq {
+    padding-block: 75px;
+  }
+  .landing-callout {
+    padding-block: 75px;
+  }
+  .landing-footer {
+    flex-wrap: wrap;
+  }
+  .landing-footer p {
+    order: 3;
+    width: 100%;
+  }
+}
+
+.panel-toggles {
+  gap: 5px;
+}
+.panel-toggle {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--foreground);
+  background: var(--background);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.panel-toggle:hover {
+  background: var(--muted);
+}
+.panel-toggle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.practice-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.practice-grid[data-mentor-open='false'] .mentor-sidebar {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .practice-grid[data-problems-open='true'][data-mentor-open='true'] {
+    grid-template-columns: minmax(280px, 21rem) minmax(0, 1fr) minmax(290px, 21rem);
+  }
+  .practice-grid[data-problems-open='true'][data-mentor-open='false'] {
+    grid-template-columns: minmax(280px, 21rem) minmax(0, 1fr);
+  }
+  .practice-grid[data-problems-open='false'][data-mentor-open='true'] {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 21rem);
+  }
+  .practice-grid[data-problems-open='false'][data-mentor-open='false'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practice-grid[data-problems-open='false'] .problem-sidebar {
+    display: none;
+  }
+  .practice-grid[data-problems-open='false'] .editor-column select {
+    display: block;
+  }
+  .practice-grid[data-problems-open='false'] .editor-file {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .header-divider {
+    display: none;
+  }
+  .panel-toggle {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+/* Intent UI native picker stays available when the problem rail is hidden. */
+.editor-column [data-slot='control']:has(> .problem-picker) {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+}
+@media (min-width: 1024px) {
+  .practice-grid[data-problems-open='true']
+    .editor-column
+    [data-slot='control']:has(> .problem-picker) {
+    display: none;
+  }
+}
