@@ -12,7 +12,7 @@ import {
   type Suggestion,
   applySuggestion,
 } from '@/components/ducky/code-editor';
-import { MentorPanel } from '@/components/ducky/mentor-panel';
+import { DuckyWidget } from '@/components/ducky/ducky-widget';
 import { ProblemPanel } from '@/components/ducky/problem-panel';
 import { TestResults } from '@/components/ducky/test-results';
 import { Button as IntentButton } from '@/components/intent-ui/button';
@@ -52,7 +52,7 @@ export function DuckyApp() {
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const [problemsOpen, setProblemsOpen] = useState(true);
-  const [mentorOpen, setMentorOpen] = useState(true);
+  const [mentorOpen, setMentorOpen] = useState(false);
 
   useEffect(() => setCodes(loadSaved()), []);
 
@@ -221,19 +221,15 @@ export function DuckyApp() {
             className="panel-toggle"
             onPress={() => setMentorOpen((open) => !open)}
             aria-expanded={mentorOpen}
-            aria-controls="mentor-panel"
+            aria-controls="ducky-chat-panel"
           >
-            {mentorOpen ? 'Hide Ducky' : 'Show Ducky'}
+            {mentorOpen ? 'Close Ducky' : 'Open Ducky'}
           </IntentButton>
         </div>
         <ThemeToggle className="w-auto shrink-0" />
       </header>
 
-      <div
-        className="practice-grid grid min-h-0"
-        data-problems-open={problemsOpen}
-        data-mentor-open={mentorOpen}
-      >
+      <div className="practice-grid grid min-h-0" data-problems-open={problemsOpen}>
         <aside
           id="problems-panel"
           className="problem-sidebar border-border hidden min-h-0 border-r lg:block"
@@ -306,14 +302,8 @@ export function DuckyApp() {
             <TestResults run={lastRun} running={runningProblemId === problemId} />
           </div>
         </section>
-
-        <aside
-          id="mentor-panel"
-          className="mentor-sidebar border-border min-h-0 border-t lg:border-t-0 lg:border-l"
-        >
-          <MentorPanel />
-        </aside>
       </div>
+      <DuckyWidget open={mentorOpen} onOpenChange={setMentorOpen} />
     </div>
   );
 }

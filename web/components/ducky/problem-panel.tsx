@@ -73,6 +73,7 @@ export function ProblemPanel({ problems, current, solved, onSelect }: ProblemPan
       </nav>
 
       <article className="problem-description min-h-0 flex-1 space-y-4 overflow-y-auto p-5 text-sm leading-6">
+        <div className="problem-description-tab">Description</div>
         <header>
           <h1 className="text-lg font-semibold">{current.title}</h1>
           <p className="text-muted-foreground text-xs">
