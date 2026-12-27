@@ -47,7 +47,7 @@ export function DuckyApp() {
   const [problemId, setProblemId] = useState(PROBLEMS[0].id);
   const [codes, setCodes] = useState<Record<string, string>>({});
   const [runs, setRuns] = useState<Record<string, RunSummary>>({});
-  const [running, setRunning] = useState(false);
+  const [runningProblemId, setRunningProblemId] = useState<string | null>(null);
   const [cursorLine, setCursorLine] = useState(2);
   const [suggestion, setSuggestion] = useState<Suggestion | null>(null);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
@@ -70,6 +70,7 @@ export function DuckyApp() {
   // Refs give RPC handlers the latest state without re-registering them.
   const latest = useRef({ problem, code });
   latest.current = { problem, code };
+  const runInFlight = useRef<Promise<RunSummary> | null>(null);
 
   const setCode = useCallback(
     (value: string) => {
@@ -82,14 +83,31 @@ export function DuckyApp() {
     [problemId]
   );
 
-  const handleRun = useCallback(async () => {
+  const handleRun = useCallback(() => {
+    if (runInFlight.current) return runInFlight.current;
     const { problem: p, code: c } = latest.current;
-    setRunning(true);
-    const run = await runTests(p, c);
-    setRuns((prev) => ({ ...prev, [p.id]: run }));
-    setRunning(false);
-    sendDuckyEvent(session.room, { type: 'tests_run', problemId: p.id, run: compactRun(run) });
-    return run;
+    const task = (async () => {
+      setRunningProblemId(p.id);
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      await new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 1350));
+      const run = await runTests(p, c);
+      await new Promise((resolve) => setTimeout(resolve, reducedMotion ? 0 : 300));
+      setRuns((prev) => ({ ...prev, [p.id]: run }));
+      sendDuckyEvent(session.room, { type: 'tests_run', problemId: p.id, run: compactRun(run) });
+      return run;
+    })();
+    runInFlight.current = task;
+    void task.then(
+      () => {
+        runInFlight.current = null;
+        setRunningProblemId(null);
+      },
+      () => {
+        runInFlight.current = null;
+        setRunningProblemId(null);
+      }
+    );
+    return task;
   }, [session.room]);
 
   const openProblem = useCallback(
@@ -258,7 +276,7 @@ export function DuckyApp() {
               size="sm"
               className="whitespace-nowrap"
               onPress={() => void handleRun()}
-              isDisabled={running}
+              isDisabled={runningProblemId !== null}
             >
               <PlayIcon weight="fill" /> Run tests
             </IntentButton>
@@ -282,7 +300,7 @@ export function DuckyApp() {
           </div>
 
           <div className="border-border min-h-0 overflow-y-auto border-t">
-            <TestResults run={lastRun} running={running} />
+            <TestResults run={lastRun} running={runningProblemId === problemId} />
           </div>
         </section>
 

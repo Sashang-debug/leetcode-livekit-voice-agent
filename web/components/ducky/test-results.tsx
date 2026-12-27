@@ -8,7 +8,14 @@ import { cn } from '@/lib/shadcn/utils';
 
 export function TestResults({ run, running }: { run: RunSummary | null; running: boolean }) {
   if (running) {
-    return <p className="text-muted-foreground p-4 text-sm">Running tests…</p>;
+    return (
+      <div className="test-run-stage" role="status" aria-live="polite">
+        <div className="test-run-track" aria-hidden="true">
+          <span className="test-run-duck">🦆</span>
+        </div>
+        <p className="test-run-label">Ducky is checking your code…</p>
+      </div>
+    );
   }
   if (!run) {
     return (
